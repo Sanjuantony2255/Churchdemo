@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Walk the 14 Stations of the Cross in English and Malayalam, visit 3D models of five Kerala churches, and switch to Christmas, Easter or Perunal.">
+  <meta name="theme-color" content="#2f5d42">
+  <title>Kerala Churches 3D | Way of the Cross</title>
+  <meta name="claude:search" content="A 3D walk through the 14 Stations of the Cross in English and Malayalam in front of five Kerala churches: Parel, Kurumpanadom, Vettucaud, Puthenthope and Edappally. Visitors pick a district and church, switch to Christmas, Easter or Perunal mode, listen in a male or female voice, and open a parish desk with sample notices, Mass times and an auditorium booking form.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kerala Churches 3D | Way of the Cross">
+  <meta property="og:description" content="14 Stations of the Cross in English and Malayalam, five Kerala churches in 3D, and Christmas, Easter and Perunal modes.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d42'/%3E%3Cpath d='M16 6v20M10 12h12' stroke='%23f9cf5e' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="./assets/fonts/noto-ml-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/fonts.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+  <canvas id="world" tabindex="-1" role="img" aria-label="Interactive 3D church avenue with two Scripture walls showing all 14 Stations of the Way of the Cross in English and Malayalam."></canvas>
+
+  <!-- Minimal floating header -->
+  <header class="top">
+    <a class="brand" href="#top" id="brand-home" aria-label="Calvary Hill Church, return to gate">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <path d="M12 3v18M6.5 8.5h11"/>
+        </svg>
+      </span>
+      <span id="brand-text">Calvary Hill Church</span>
+    </a>
+
+    <div class="top-right">
+      <!-- Language Convert Toggle (Walls + Reader + Daniel) -->
+      <button class="lang-toggle" id="btn-lang" type="button" aria-pressed="false" title="Convert all walls & reflections between English and Malayalam (G)">
+        <span class="lang-en is-active">EN</span>
+        <span class="lang-sep">⇄</span>
+        <span class="lang-ml">മലയാളം</span>
+      </button>
+
+      <div class="mode-switch" role="group" aria-label="Time of day lighting">
+        <button type="button" data-mood="day" class="is-current" aria-pressed="true" title="Morning Daylight" aria-label="Morning Daylight">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+          </svg>
+        </button>
+        <button type="button" data-mood="golden" aria-pressed="false" title="Golden Hour Sunset" aria-label="Golden Hour Sunset">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v2M4.9 9.5l1.4 1.4M19.1 9.5l-1.4 1.4M3 16h18M7 16a5 5 0 0 1 10 0M6 20h12"/>
+          </svg>
+        </button>
+        <button type="button" data-mood="night" aria-pressed="false" title="Candlelight Evening" aria-label="Candlelight Evening">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Intro Signboard Card (bottom-left so the avenue & church are visible) -->
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <p class="intro-eyebrow">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M7 8.5h10"/></svg>
+        <span id="intro-eyebrow-text">Way of the Cross · കുരിശിന്റെ വഴി</span>
+      </p>
+      <h1 id="intro-title">Walk, Read &amp; Help Others</h1>
+      <p class="intro-desc" id="intro-desc">The church stands right at the center. Walk between the <strong>English / മലയാളം Scripture Walls</strong>, help villagers &amp; animals around the grounds to bring them <strong>happiness</strong>, and complete <strong>4+ acts of kindness</strong> to see <strong>Jesus</strong> waiting behind the church!</p>
+      <ul class="keys keys-desk">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows <span>walk</span></li>
+        <li><kbd>Drag</kbd> mouse <span>turn camera</span> <kbd>Wheel</kbd> <span>zoom</span> <kbd>C</kbd> <span>auto-follow</span></li>
+        <li><kbd>Enter</kbd> / <kbd>Click</kbd> <span>read thought, help &amp; open church</span></li>
+        <li><kbd>P</kbd> <span>auto play</span> <kbd>G</kbd> <span>EN / മലയാളം</span></li>
+        <li><kbd>V</kbd> <span>1st-person</span> <kbd>L</kbd> <span>lights</span> <kbd>B</kbd> <span>bell</span> <kbd>N</kbd> <span>parish notices</span></li>
+        <li><kbd>H</kbd> <span>choose church</span> <kbd>Y</kbd> <span>Christmas / Easter / Perunal</span></li>
+      </ul>
+      <div class="intro-actions">
+        <button class="start-btn" id="btn-start" type="button">
+          <span class="when-ready" id="btn-start-label">Walk the Avenue</span>
+          <span class="when-loading">Building church &amp; walls&hellip;</span>
+        </button>
+        <button class="start-btn start-btn-auto" id="btn-start-auto" type="button">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span id="btn-start-auto-label">Auto Play</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unobstructed In-Play HUD -->
+  <div class="hud" id="hud" inert>
+    <div class="toolbar">
+      <div class="dropdown-wrap">
+        <button class="tool btn-places" id="btn-places" type="button" aria-expanded="false" aria-controls="places">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+          <span id="places-btn-text">Stations</span>
+        </button>
+        <ul class="places" id="places" hidden></ul>
+      </div>
+
+      <button class="tool btn-parish" id="btn-parish" type="button" aria-haspopup="dialog" aria-controls="parish" title="Parish notices, Mass times, programmes &amp; auditorium booking (N)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span id="parish-btn-text">Parish</span>
+      </button>
+
+      <div class="dropdown-wrap">
+        <button class="tool btn-church" id="btn-church" type="button" aria-expanded="false" aria-controls="church-menu" title="Choose a district and church (H)" aria-label="Choose a church">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M10 4h4M12 7l6 5v9H6v-9zM10 21v-4a2 2 0 0 1 4 0v4"/></svg>
+          <span id="church-btn-text">Churches</span>
+        </button>
+        <div class="places picker" id="church-menu" hidden></div>
+      </div>
+      <div class="dropdown-wrap">
+        <button class="tool btn-season" id="btn-season" type="button" aria-expanded="false" aria-controls="season-menu" title="Christmas, Easter or Perunal mode (Y)" aria-label="Choose a season">
+          <span id="season-ico" aria-hidden="true">⛪</span><span id="season-btn-text">Season</span>
+        </button>
+        <div class="places picker picker-season" id="season-menu" hidden></div>
+      </div>
+
+      <button class="tool btn-auto" id="btn-auto" type="button" aria-pressed="false" title="Auto play: walk all 14 walls with Daniel (P)">
+        <svg class="auto-play-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>
+        <svg class="auto-pause-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1"/><rect x="13.8" y="5" width="4.2" height="14" rx="1"/></svg>
+        <span id="auto-btn-text">Auto play</span>
+      </button>
+
+      <button class="tool btn-icon btn-cam" id="btn-cam" type="button" aria-pressed="false" title="Camera auto-follows behind Daniel (C). Off: drag the mouse to turn the camera" aria-label="Camera auto-follow">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+      </button>
+
+      <button class="tool btn-icon btn-sound" id="btn-sound" type="button" aria-pressed="true" title="Sound & ambience (M)" aria-label="Toggle sound">
+        <svg class="icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+      </button>
+
+      <button class="tool btn-icon btn-reset" id="btn-reset" type="button" title="Return to gate (R)" aria-label="Return to gate">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button class="tool btn-jesus" id="btn-jesus" type="button" hidden title="Visit Jesus on Light Hill">
+        <span>✨</span>
+        <span id="jesus-btn-text">Meet Jesus</span>
+      </button>
+    </div>
+
+    <!-- Station + Happiness Progress Pills -->
+    <div class="progress-stack">
+      <p class="progress-pill happiness-pill" id="happiness-pill" title="Kindness tasks completed — help 4+ to see Jesus!">
+        <span>💛</span>
+        <b id="help-count">0</b><span>/6</span>
+      </p>
+      <p class="progress-pill" id="progress-pill" title="Stations visited">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 3v18M7 8.5h10"/></svg>
+        <b id="visited-count">0</b><span>/14</span>
+      </p>
+    </div>
+
+    <!-- Daniel's unobtrusive TOP-CENTER caption bar (never blocks Daniel or the church!) -->
+    <div class="boy-caption" id="boy-caption" role="status" aria-live="polite" hidden>
+      <span class="boy-dot" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="26" height="26">
+          <circle cx="18" cy="18" r="18" fill="#2f5d42"/>
+          <circle cx="18" cy="17.5" r="8.2" fill="#f1c59d"/>
+          <path d="M9.8 16.5c0-5.4 3.6-8.6 8.4-8.6 4.6 0 8.2 3.1 8.2 8.2-1.8-2.3-4.6-3.3-7.8-3.3-3.5 0-6.4 1.1-8.8 3.7z" fill="#3a281d"/>
+          <circle cx="15.1" cy="17.8" r="1.2" fill="#241c17"/>
+          <circle cx="20.9" cy="17.8" r="1.2" fill="#241c17"/>
+          <path d="M15 21.5c1.5 1.3 4.5 1.3 6 0" fill="none" stroke="#8a4f36" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="caption-body" id="boy-caption-text"></span>
+    </div>
+
+    <!-- Non-blocking Side Reader Card (shows opposite the wall, leaves center completely clear!) -->
+    <aside class="wall-reader" id="wall-reader" aria-label="Wall reflection" hidden>
+      <div class="reader-top">
+        <span class="reader-badge" id="reader-badge">I</span>
+        <span class="reader-side-label" id="reader-side-label">Left Wall</span>
+        <button class="reader-lang" id="reader-lang" type="button" title="Convert to Malayalam / English">
+          EN ⇄ മല
+        </button>
+        <button class="reader-close" id="reader-close" type="button" aria-label="Hide card">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <h2 id="reader-title"></h2>
+      <blockquote class="reader-verse">
+        <p id="reader-verse-text"></p>
+        <cite id="reader-verse-ref"></cite>
+      </blockquote>
+      <div class="reader-daniel">
+        <div class="reader-daniel-head">
+          <strong id="reader-daniel-label">Daniel</strong>
+          <button type="button" class="btn-listen" id="reader-listen">🔊 Listen</button>
+        </div>
+        <div class="voice-opts" role="group" aria-label="Voice">
+          <span class="vo-group" role="radiogroup" aria-label="Voice type">
+            <button type="button" data-gender="female" aria-pressed="true" title="Female voice">👩 <span data-i18n="female">Female</span></button>
+            <button type="button" data-gender="male" aria-pressed="false" title="Male voice">👨 <span data-i18n="male">Male</span></button>
+          </span>
+          <span class="vo-group" role="radiogroup" aria-label="Voice language">
+            <button type="button" data-vlang="auto" aria-pressed="true" title="Read in the page language">Auto</button>
+            <button type="button" data-vlang="en" aria-pressed="false" title="Read in English">EN</button>
+            <button type="button" data-vlang="ml" aria-pressed="false" title="Read in Malayalam">മല</button>
+            <button type="button" data-vlang="both" aria-pressed="false" title="Read in English, then Malayalam">EN+മല</button>
+          </span>
+        </div>
+        <p id="reader-talk-text"></p>
+      </div>
+      <p class="reader-prayer" id="reader-prayer-text"></p>
+      <div class="reader-nav">
+        <button type="button" id="reader-prev">← Prev</button>
+        <button type="button" id="reader-stay" hidden>Pause</button>
+        <button type="button" id="reader-next" class="is-accent">Next →</button>
+      </div>
+      <div class="reader-progress" id="reader-progress" hidden><i id="reader-progress-fill"></i></div>
+    </aside>
+
+    <!-- Non-blocking Action Prompt (Click or Enter ONLY to read thoughts, help, meet Jesus, or open church doors!) -->
+    <button class="help-prompt" id="help-prompt" type="button" hidden>
+      <span class="hp-ico" id="help-prompt-ico">✝</span>
+      <span id="help-prompt-text">Open</span>
+      <kbd>Enter</kbd>
+    </button>
+
+    <!-- Single slim bottom-center action bar -->
+    <div class="gear" role="group" aria-label="Scene actions">
+      <button id="btn-door" type="button" aria-pressed="false" title="Open / close church doors (O)" aria-label="Open or close church doors">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><circle cx="14.5" cy="12" r="1"/></svg>
+      </button>
+      <button id="btn-lights" type="button" aria-pressed="false" title="Wall sconces & lanterns (L)" aria-label="Lanterns">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.3 2.1h4.4c.1-.8.6-1.6 1.3-2.1A6 6 0 0 0 12 3z"/></svg>
+      </button>
+      <button id="btn-bell" type="button" title="Ring church bell (B)" aria-label="Ring church bell">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+      <button id="btn-view" type="button" aria-pressed="false" title="Switch 1st-person Walk View / 3rd-person View (V)" aria-label="Toggle view">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+      </button>
+      <button id="btn-voice" type="button" aria-pressed="true" title="Daniel's voice narration (T)" aria-label="Toggle voice">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3M8.5 21h7"/></svg>
+      </button>
+    </div>
+
+    <!-- Compact On-Screen Walk Arrows (bottom-left) -->
+    <div class="arrows" role="group" aria-label="Walk controls">
+      <button type="button" tabindex="-1" data-hold="up" aria-label="Walk forward">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+      </button>
+      <button type="button" tabindex="-1" data-hold="left" aria-label="Move or turn left">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" tabindex="-1" data-hold="down" aria-label="Walk back">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button type="button" tabindex="-1" data-hold="right" aria-label="Move or turn right">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- Compact Circular Mini-Map (bottom-right) -->
+    <canvas class="map" id="minimap" width="460" height="460" title="Click to enlarge or jump to a station" aria-label="Parish mini-map"></canvas>
+  </div>
+
+  <!-- Parish panel: notices, Mass times, programmes, ads & auditorium booking (content lives in assets/js/parish.js) -->
+  <div class="parish" id="parish" role="dialog" aria-modal="true" aria-labelledby="parish-title" hidden>
+    <div class="parish-card">
+      <header class="parish-head">
+        <div>
+          <p class="parish-eyebrow" id="parish-eyebrow">Parish Desk</p>
+          <h2 id="parish-title">Calvary Hill Church</h2>
+        </div>
+        <button type="button" class="parish-read" id="parish-read" title="Read this tab aloud">🔊</button>
+        <button type="button" class="parish-close" id="parish-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <nav class="parish-tabs" role="tablist" aria-label="Parish sections">
+        <button type="button" role="tab" data-tab="notices" aria-selected="true">📌 <span>Notices</span></button>
+        <button type="button" role="tab" data-tab="mass" aria-selected="false">⛪ <span>Mass Times</span></button>
+        <button type="button" role="tab" data-tab="programmes" aria-selected="false">📅 <span>Programmes</span></button>
+        <button type="button" role="tab" data-tab="ads" aria-selected="false">📣 <span>Church Ads</span></button>
+        <button type="button" role="tab" data-tab="booking" aria-selected="false">🏛 <span>Auditorium</span></button>
+      </nav>
+      <div class="parish-body" id="parish-body" role="tabpanel" tabindex="0"></div>
+    </div>
+  </div>
+
+  <div class="curtain" id="curtain" aria-hidden="true"></div>
+
+  <!-- Brief toast notification -->
+  <p class="toast" id="toast" role="status"></p>
+
+  <!-- Non-WebGL fallback -->
+  <main id="fallback-guide" class="fallback-guide">
+    <header>
+      <h1>Calvary Hill Church — Way of the Cross / കുരിശിന്റെ വഴി</h1>
+      <p>Your browser could not start the 3D scene, so all 14 reflections are listed below.</p>
+    </header>
+    <div id="fallback-list"></div>
+  </main>
+
+  <script src="./assets/vendor/three.min.js" defer></script>
+  <script src="./assets/js/stations.js" defer></script>
+  <script src="./assets/js/parish.js" defer></script>
+  <script src="./assets/js/audio.js" defer></script>
+  <script src="./assets/js/parish-ui.js" defer></script>
+  <script src="./assets/js/churches.js" defer></script>
+  <script src="./assets/js/environments.js" defer></script>
+  <script src="./assets/js/seasons.js" defer></script>
+  <script src="./assets/js/world.js" defer></script>
+</body>
+
+</html>
